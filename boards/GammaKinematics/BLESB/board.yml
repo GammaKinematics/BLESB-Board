@@ -1,0 +1,5 @@
+board:
+  name: BLESB
+  vendor: GammaKinematics
+  socs:
+    - name: nrf52805

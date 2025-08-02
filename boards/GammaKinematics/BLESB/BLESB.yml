@@ -1,0 +1,10 @@
+identifier: BLESB/nrf52805
+name: Wireless co-processor for Rameau keyboards
+vendor: GammaKinematics
+type: mcu
+arch: arm
+ram: 24
+flash: 192
+toolchain:
+  - zephyr
+supported: []

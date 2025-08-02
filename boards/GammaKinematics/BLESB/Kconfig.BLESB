@@ -1,0 +1,2 @@
+config BOARD_BLESB
+	select SOC_NRF52805_CAAA

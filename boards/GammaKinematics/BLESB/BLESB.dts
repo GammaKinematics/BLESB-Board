@@ -1,0 +1,55 @@
+/dts-v1/;
+#include <nordic/nrf52805_caaa.dtsi>
+#include "BLESB-pinctrl.dtsi"
+
+/ {
+    model = "Wireless co-processor for Rameau keyboards";
+    compatible = "GammaKinematics,BLESB";
+
+    chosen {
+        zephyr,sram = &sram0;
+        zephyr,flash = &flash0;
+        zephyr,code-partition = &slot0_partition;
+        zephyr,bt-c2h-uart = &uart0;  /* Add this for HCI */
+    };
+};
+
+/* Add UART configuration */
+&uart0 {
+    compatible = "nordic,nrf-uarte";
+    status = "okay";
+    current-speed = <115200>;
+    hw-flow-control;
+    pinctrl-0 = <&uart0_default>;
+    pinctrl-1 = <&uart0_sleep>;
+    pinctrl-names = "default", "sleep";
+};
+
+/* Keep existing flash partitions */
+&flash0 {
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+        boot_partition: partition@0 {
+            label = "mcuboot";
+            reg = <0x00000000 DT_SIZE_K(48)>;
+        };
+
+        slot0_partition: partition@c000 {
+            label = "image-0";
+            reg = <0x0000c000 DT_SIZE_K(56)>;
+        };
+
+        slot1_partition: partition@1a000 {
+            label = "image-1";
+            reg = <0x0001a000 DT_SIZE_K(56)>;
+        };
+
+        storage_partition: partition@28000 {
+            label = "storage";
+            reg = <0x00028000 DT_SIZE_K(32)>;
+        };
+    };
+};
